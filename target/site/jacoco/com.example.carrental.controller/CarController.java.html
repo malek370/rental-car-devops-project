@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CarController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">carrental</a> &gt; <a href="index.source.html" class="el_package">com.example.carrental.controller</a> &gt; <span class="el_source">CarController.java</span></div><h1>CarController.java</h1><pre class="source lang-java linenums">package com.example.carrental.controller;
+
+import com.example.carrental.dto.CarDTO;
+import com.example.carrental.service.CarService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/cars&quot;)
+<span class="fc" id="L19">@RequiredArgsConstructor</span>
+@Tag(name = &quot;Cars&quot;, description = &quot;Car management APIs&quot;)
+public class CarController {
+
+    private final CarService carService;
+
+    @Operation(summary = &quot;Get all cars&quot;, description = &quot;Retrieve a list of all cars&quot;)
+    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found all cars&quot;)
+    @GetMapping
+    public ResponseEntity&lt;List&lt;CarDTO&gt;&gt; getAllCars() {
+<span class="fc" id="L29">        return ResponseEntity.ok(carService.getAllCars());</span>
+    }
+
+    @Operation(summary = &quot;Get car by ID&quot;, description = &quot;Retrieve a car by its ID&quot;)
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found the car&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Car not found&quot;)
+    })
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;CarDTO&gt; getCarById(@PathVariable Long id) {
+<span class="fc" id="L39">        return ResponseEntity.ok(carService.getCarById(id));</span>
+    }
+
+    @Operation(summary = &quot;Create a new car&quot;, description = &quot;Add a new car to the system&quot;)
+    @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Car created successfully&quot;)
+    @PostMapping
+    public ResponseEntity&lt;CarDTO&gt; createCar(@Valid @RequestBody CarDTO carDTO) {
+<span class="fc" id="L46">        return new ResponseEntity&lt;&gt;(carService.createCar(carDTO), HttpStatus.CREATED);</span>
+    }
+
+    @Operation(summary = &quot;Update a car&quot;, description = &quot;Update an existing car by ID&quot;)
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Car updated successfully&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Car not found&quot;)
+    })
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;CarDTO&gt; updateCar(@PathVariable Long id, @Valid @RequestBody CarDTO carDTO) {
+<span class="fc" id="L56">        return ResponseEntity.ok(carService.updateCar(id, carDTO));</span>
+    }
+
+    @Operation(summary = &quot;Delete a car&quot;, description = &quot;Delete a car by ID&quot;)
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Car deleted successfully&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Car not found&quot;)
+    })
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; deleteCar(@PathVariable Long id) {
+<span class="fc" id="L66">        carService.deleteCar(id);</span>
+<span class="fc" id="L67">        return ResponseEntity.noContent().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

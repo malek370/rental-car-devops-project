@@ -1,0 +1,12 @@
+com\example\carrental\service\CustomerServiceTest.class
+com\example\carrental\exception\GlobalExceptionHandlerTest.class
+com\example\carrental\controller\CarControllerTest.class
+com\example\carrental\exception\ResourceNotFoundExceptionTest.class
+com\example\carrental\service\ReservationServiceTest.class
+com\example\carrental\entity\CarTest.class
+com\example\carrental\exception\CarNotAvailableExceptionTest.class
+com\example\carrental\service\CarServiceTest.class
+com\example\carrental\controller\ReservationControllerTest.class
+com\example\carrental\controller\CustomerControllerTest.class
+com\example\carrental\entity\CustomerTest.class
+com\example\carrental\entity\ReservationTest.class

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CarService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">carrental</a> &gt; <a href="index.source.html" class="el_package">com.example.carrental.service</a> &gt; <span class="el_source">CarService.java</span></div><h1>CarService.java</h1><pre class="source lang-java linenums">package com.example.carrental.service;
+
+import com.example.carrental.dto.CarDTO;
+import com.example.carrental.entity.Car;
+import com.example.carrental.exception.ResourceNotFoundException;
+import com.example.carrental.repository.CarRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+<span class="fc" id="L14">@RequiredArgsConstructor</span>
+public class CarService {
+
+    private final CarRepository carRepository;
+
+    public List&lt;CarDTO&gt; getAllCars() {
+<span class="fc" id="L20">        return carRepository.findAll().stream()</span>
+<span class="fc" id="L21">                .map(this::mapToDTO)</span>
+<span class="fc" id="L22">                .collect(Collectors.toList());</span>
+    }
+
+    public CarDTO getCarById(Long id) {
+<span class="fc" id="L26">        Car car = carRepository.findById(id)</span>
+<span class="fc" id="L27">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Car not found with id: &quot; + id));</span>
+<span class="fc" id="L28">        return mapToDTO(car);</span>
+    }
+
+    public CarDTO createCar(CarDTO carDTO) {
+<span class="fc" id="L32">        Car car = mapToEntity(carDTO);</span>
+<span class="fc" id="L33">        car.setStatus(Car.CarStatus.AVAILABLE); // Default status</span>
+<span class="fc" id="L34">        return mapToDTO(carRepository.save(car));</span>
+    }
+
+    public CarDTO updateCar(Long id, CarDTO carDTO) {
+<span class="fc" id="L38">        Car car = carRepository.findById(id)</span>
+<span class="fc" id="L39">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Car not found with id: &quot; + id));</span>
+
+<span class="fc" id="L41">        car.setBrand(carDTO.getBrand());</span>
+<span class="fc" id="L42">        car.setModel(carDTO.getModel());</span>
+<span class="fc" id="L43">        car.setYear(carDTO.getYear());</span>
+<span class="fc" id="L44">        car.setPricePerDay(carDTO.getPricePerDay());</span>
+        // Status update can be handled separately or here if included in DTO
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        if (carDTO.getStatus() != null) {</span>
+<span class="fc" id="L47">            car.setStatus(carDTO.getStatus());</span>
+        }
+
+<span class="fc" id="L50">        return mapToDTO(carRepository.save(car));</span>
+    }
+
+    public void deleteCar(Long id) {
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (!carRepository.existsById(id)) {</span>
+<span class="fc" id="L55">            throw new ResourceNotFoundException(&quot;Car not found with id: &quot; + id);</span>
+        }
+<span class="fc" id="L57">        carRepository.deleteById(id);</span>
+<span class="fc" id="L58">    }</span>
+
+    private CarDTO mapToDTO(Car car) {
+<span class="fc" id="L61">        CarDTO dto = new CarDTO();</span>
+<span class="fc" id="L62">        dto.setId(car.getId());</span>
+<span class="fc" id="L63">        dto.setBrand(car.getBrand());</span>
+<span class="fc" id="L64">        dto.setModel(car.getModel());</span>
+<span class="fc" id="L65">        dto.setYear(car.getYear());</span>
+<span class="fc" id="L66">        dto.setPricePerDay(car.getPricePerDay());</span>
+<span class="fc" id="L67">        dto.setStatus(car.getStatus());</span>
+<span class="fc" id="L68">        return dto;</span>
+    }
+
+    private Car mapToEntity(CarDTO dto) {
+<span class="fc" id="L72">        Car car = new Car();</span>
+<span class="fc" id="L73">        car.setBrand(dto.getBrand());</span>
+<span class="fc" id="L74">        car.setModel(dto.getModel());</span>
+<span class="fc" id="L75">        car.setYear(dto.getYear());</span>
+<span class="fc" id="L76">        car.setPricePerDay(dto.getPricePerDay());</span>
+<span class="fc" id="L77">        car.setStatus(dto.getStatus());</span>
+<span class="fc" id="L78">        return car;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CustomerController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">carrental</a> &gt; <a href="index.source.html" class="el_package">com.example.carrental.controller</a> &gt; <span class="el_source">CustomerController.java</span></div><h1>CustomerController.java</h1><pre class="source lang-java linenums">package com.example.carrental.controller;
+
+import com.example.carrental.dto.CustomerDTO;
+import com.example.carrental.service.CustomerService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/customers&quot;)
+<span class="fc" id="L19">@RequiredArgsConstructor</span>
+@Tag(name = &quot;Customers&quot;, description = &quot;Customer management APIs&quot;)
+public class CustomerController {
+
+    private final CustomerService customerService;
+
+    @Operation(summary = &quot;Get all customers&quot;, description = &quot;Retrieve a list of all customers&quot;)
+    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found all customers&quot;)
+    @GetMapping
+    public ResponseEntity&lt;List&lt;CustomerDTO&gt;&gt; getAllCustomers() {
+<span class="fc" id="L29">        return ResponseEntity.ok(customerService.getAllCustomers());</span>
+    }
+
+    @Operation(summary = &quot;Get customer by ID&quot;, description = &quot;Retrieve a customer by its ID&quot;)
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found the customer&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Customer not found&quot;)
+    })
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;CustomerDTO&gt; getCustomerById(@PathVariable Long id) {
+<span class="fc" id="L39">        return ResponseEntity.ok(customerService.getCustomerById(id));</span>
+    }
+
+    @Operation(summary = &quot;Create a new customer&quot;, description = &quot;Register a new customer&quot;)
+    @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Customer created successfully&quot;)
+    @PostMapping
+    public ResponseEntity&lt;CustomerDTO&gt; createCustomer(@Valid @RequestBody CustomerDTO customerDTO) {
+<span class="fc" id="L46">        return new ResponseEntity&lt;&gt;(customerService.createCustomer(customerDTO), HttpStatus.CREATED);</span>
+    }
+
+    @Operation(summary = &quot;Update a customer&quot;, description = &quot;Update an existing customer by ID&quot;)
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Customer updated successfully&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Customer not found&quot;)
+    })
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;CustomerDTO&gt; updateCustomer(@PathVariable Long id,
+            @Valid @RequestBody CustomerDTO customerDTO) {
+<span class="fc" id="L57">        return ResponseEntity.ok(customerService.updateCustomer(id, customerDTO));</span>
+    }
+
+    @Operation(summary = &quot;Delete a customer&quot;, description = &quot;Delete a customer by ID&quot;)
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Customer deleted successfully&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Customer not found&quot;)
+    })
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; deleteCustomer(@PathVariable Long id) {
+<span class="fc" id="L67">        customerService.deleteCustomer(id);</span>
+<span class="fc" id="L68">        return ResponseEntity.noContent().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

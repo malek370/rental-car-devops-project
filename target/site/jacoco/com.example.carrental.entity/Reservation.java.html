@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Reservation.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">carrental</a> &gt; <a href="index.source.html" class="el_package">com.example.carrental.entity</a> &gt; <span class="el_source">Reservation.java</span></div><h1>Reservation.java</h1><pre class="source lang-java linenums">package com.example.carrental.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDate;
+
+@Entity
+<span class="pc bpc" id="L11" title="33 of 56 branches missed.">@Data</span>
+<span class="fc" id="L12">@NoArgsConstructor</span>
+<span class="fc" id="L13">@AllArgsConstructor</span>
+@Table(name = &quot;reservations&quot;)
+public class Reservation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+<span class="fc" id="L19">    private Long id;</span>
+
+    @ManyToOne
+    @JoinColumn(name = &quot;car_id&quot;, nullable = false)
+<span class="fc" id="L23">    private Car car;</span>
+
+    @ManyToOne
+    @JoinColumn(name = &quot;customer_id&quot;, nullable = false)
+<span class="fc" id="L27">    private Customer customer;</span>
+
+    @Column(name = &quot;start_date&quot;, nullable = false)
+<span class="fc" id="L30">    private LocalDate startDate;</span>
+
+    @Column(name = &quot;end_date&quot;, nullable = false)
+<span class="fc" id="L33">    private LocalDate endDate;</span>
+
+<span class="fc" id="L35">    private double totalPrice;</span>
+
+    @Enumerated(EnumType.STRING)
+<span class="fc" id="L38">    private ReservationStatus status;</span>
+
+<span class="fc" id="L40">    public enum ReservationStatus {</span>
+<span class="fc" id="L41">        PENDING,</span>
+<span class="fc" id="L42">        CONFIRMED,</span>
+<span class="fc" id="L43">        CANCELLED</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
